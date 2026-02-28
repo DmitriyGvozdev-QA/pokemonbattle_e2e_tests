@@ -51,7 +51,8 @@ def сhecking_premium(api_session: ApiSession):
             BASE_URL_LAVKA + "/payments",
             headers=AUTH_HEADERS
         )
-        assert response.status_code == HTTPStatus.OK
+        if response.status_code != HTTPStatus.OK:
+            pytest.fail(f"Не удалось получить историю платежей: {response.status_code}")
         body = response.json()
         has_premium = False
         for item in body.get("data", []):
@@ -64,7 +65,8 @@ def сhecking_premium(api_session: ApiSession):
                 BASE_URL_LAVKA + "/cancel_premium",
                 headers=AUTH_HEADERS
             )
-            assert response.status_code == HTTPStatus.OK
+            if response.status_code != HTTPStatus.OK:
+                pytest.fail(f"Не удалось отменить премиум: {response.status_code}")
 
         yield
         api_session.post(

@@ -5,26 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b22f432-3ca6-4cbc-95f7-05bf5bf61812" name="Changes" comment="[12.1][Практика] Тесты UI и ожидание элементов - убрал assert из функции">
-      <change afterPath="$PROJECT_DIR$/pages/achievements_icon_beginning_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/base_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/buy_a_premium_subscription_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/cancel_a_premium_subscription_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/login_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/pokenons_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/trainers_page.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pages/trainers_premium_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/test_trainer_data.py" beforeDir="false" afterPath="$PROJECT_DIR$/data/test_trainer_data.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locators/achievements_icon_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/achievements_icon_locators.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locators/cancel_a_premium_subscription.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/cancel_a_premium_subscription_locators.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locators/pokemons_list_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/pokemons_list_locators.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/locators/trainers_page_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/trainers_page_locators.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/e2e/test_trainers_premium_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locators/achievements_icon_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/achievements_icon.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locators/buy_a_premium_subscription_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/buy_a_premium_subscription.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locators/login_page_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/login_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locators/pokemons_list_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/pokemons_list.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locators/premium_page_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/premium_page.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/locators/trainers_page_locators.py" beforeDir="false" afterPath="$PROJECT_DIR$/locators/trainers_page.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/conftest.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/conftest.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/e2e/test_achievements_icon_beginning.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/e2e/test_achievements_icon_beginning.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/e2e/test_buy_a_premium_subscription.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/e2e/test_buy_a_premium_subscription.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/e2e/test_cancel_a_premium_subscription.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/e2e/test_cancel_a_premium_subscription.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/e2e/test_buy_a_premium_subscription.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/e2e/test_buy_and_cancel_premium_subscription.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/e2e/test_cancel_a_premium_subscription.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/e2e/test_login_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/e2e/test_login_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/e2e/test_trainers_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/e2e/test_trainers_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/e2e/test_trainers_premium.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/e2e/test_trainers_premium.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/e2e/test_trainers_page.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/e2e/test_trainers_premium.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -75,6 +70,8 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python tests.Python tests for tests.e2e.test_achievements_icon_beginning.test_achievements_icon_beginning.executor": "Run",
     "Python tests.Python tests for tests.e2e.test_buy_a_premium_subscription.test_buy_premium_from_premium_page.executor": "Run",
+    "Python tests.Python tests for tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_cancel_premium_from_premium_page.executor": "Run",
+    "Python tests.Python tests for tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_premium_from_premium_page.executor": "Run",
     "Python tests.Python tests for tests.e2e.test_buy_premium_from_premium_page.test_buy_premium_from_premium_page.executor": "Run",
     "Python tests.Python tests for tests.e2e.test_cancel_a_premium_subscription.test_buy_premium_from_premium_page.executor": "Run",
     "Python tests.Python tests for tests.e2e.test_cancel_a_premium_subscription.test_cancel_premium_from_premium_page.executor": "Run",
@@ -86,18 +83,20 @@
     "Python tests.Python tests for tests.e2e.test_trainers_page.test_trainers_page.executor": "Debug",
     "Python tests.Python tests for tests.e2e.test_trainers_premium.test_trainers_page.executor": "Debug",
     "Python tests.Python tests for tests.e2e.test_trainers_premium.test_trainers_premium.executor": "Run",
+    "Python tests.Python tests for tests.e2e.test_trainers_premium_page.test_trainers_page.executor": "Run",
+    "Python tests.Python tests for tests.e2e.test_trainers_premium_page.test_trainers_premium.executor": "Run",
     "Python tests.Python tests in test_buy_a_premium_subscription.py.executor": "Run",
     "Python tests.Python tests in test_cancel_a_premium_subscription.py.executor": "Run",
     "Python.test_login_page.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "!1 on develop",
+    "git-widget-placeholder": "develop-fixes",
     "settings.editor.selected.configurable": "editor.preferences.appearance"
   }
 }]]></component>
-  <component name="RunManager" selected="Python tests.Python tests for tests.e2e.test_cancel_a_premium_subscription.test_cancel_premium_from_premium_page">
-    <configuration name="Python tests for tests.e2e.test_buy_a_premium_subscription.test_buy_premium_from_premium_page" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Python tests.Python tests for tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_cancel_premium_from_premium_page">
+    <configuration name="Python tests for tests.e2e.test_achievements_icon_beginning.test_achievements_icon_beginning" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="pokemonbattle_e2e_tests" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -108,11 +107,11 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.e2e.test_buy_a_premium_subscription.test_buy_premium_from_premium_page&quot;" />
+      <option name="_new_target" value="&quot;tests.e2e.test_achievements_icon_beginning.test_achievements_icon_beginning&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for tests.e2e.test_cancel_a_premium_subscription.test_cancel_premium_from_premium_page" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_cancel_premium_from_premium_page" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="pokemonbattle_e2e_tests" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -123,11 +122,11 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.e2e.test_cancel_a_premium_subscription.test_cancel_premium_from_premium_page&quot;" />
+      <option name="_new_target" value="&quot;tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_cancel_premium_from_premium_page&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for tests.e2e.test_login_page.test_authorization_user" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_premium_from_premium_page" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="pokemonbattle_e2e_tests" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -138,11 +137,11 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.e2e.test_login_page.test_authorization_user&quot;" />
+      <option name="_new_target" value="&quot;tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_premium_from_premium_page&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for tests.e2e.test_trainers_page.test_trainers_page" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for tests.e2e.test_trainers_premium_page.test_trainers_page" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="pokemonbattle_e2e_tests" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -153,11 +152,11 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.e2e.test_trainers_page.test_trainers_page&quot;" />
+      <option name="_new_target" value="&quot;tests.e2e.test_trainers_premium_page.test_trainers_page&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
-    <configuration name="Python tests for tests.e2e.test_trainers_premium.test_trainers_premium" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
+    <configuration name="Python tests for tests.e2e.test_trainers_premium_page.test_trainers_premium" type="tests" factoryName="Autodetect" temporary="true" nameIsGenerated="true">
       <module name="pokemonbattle_e2e_tests" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -168,17 +167,17 @@
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="_new_additionalArguments" value="&quot;&quot;" />
-      <option name="_new_target" value="&quot;tests.e2e.test_trainers_premium.test_trainers_premium&quot;" />
+      <option name="_new_target" value="&quot;tests.e2e.test_trainers_premium_page.test_trainers_premium&quot;" />
       <option name="_new_targetType" value="&quot;PYTHON&quot;" />
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python tests.Python tests for tests.e2e.test_trainers_premium.test_trainers_premium" />
-        <item itemvalue="Python tests.Python tests for tests.e2e.test_trainers_page.test_trainers_page" />
-        <item itemvalue="Python tests.Python tests for tests.e2e.test_login_page.test_authorization_user" />
-        <item itemvalue="Python tests.Python tests for tests.e2e.test_cancel_a_premium_subscription.test_cancel_premium_from_premium_page" />
-        <item itemvalue="Python tests.Python tests for tests.e2e.test_buy_a_premium_subscription.test_buy_premium_from_premium_page" />
+        <item itemvalue="Python tests.Python tests for tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_cancel_premium_from_premium_page" />
+        <item itemvalue="Python tests.Python tests for tests.e2e.test_buy_and_cancel_premium_subscription.test_buy_premium_from_premium_page" />
+        <item itemvalue="Python tests.Python tests for tests.e2e.test_trainers_premium_page.test_trainers_premium" />
+        <item itemvalue="Python tests.Python tests for tests.e2e.test_trainers_premium_page.test_trainers_page" />
+        <item itemvalue="Python tests.Python tests for tests.e2e.test_achievements_icon_beginning.test_achievements_icon_beginning" />
       </list>
     </recent_temporary>
   </component>

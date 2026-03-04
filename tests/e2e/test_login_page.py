@@ -1,4 +1,4 @@
-from locators.pokemons_list_locators import PokemonsListLocators
+from locators.pokemons_list import PokemonsListLocators
 
 
 def test_login_page_header(driver):

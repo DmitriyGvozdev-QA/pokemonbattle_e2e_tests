@@ -14,4 +14,4 @@ def test_trainers_premium(driver, authorized_user):
     driver.implicitly_wait(1)
     driver.find_element(*TrainersPageLocators.trainer_card_header).click()
     driver.find_element(*PremiumPageLocators.trainer_cart_premium).click()
-    assert driver.current_url == "https://pokemonbattle.ru/premium", f"Ожидался URL /premium"
+    assert driver.current_url == "https://pokemonbattle.ru/premium", "Ожидался URL /premium"

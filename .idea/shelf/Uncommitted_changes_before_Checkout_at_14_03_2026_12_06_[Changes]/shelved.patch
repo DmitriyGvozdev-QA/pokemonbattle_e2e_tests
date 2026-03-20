@@ -1,0 +1,186 @@
+Index: tests/conftest.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import os\r\nfrom http import HTTPStatus\r\n\r\nimport pytest\r\nimport requests\r\nfrom dotenv import load_dotenv\r\nfrom selenium.webdriver import Chrome\r\n\r\nfrom config.api_config import BASE_URL_LAVKA, AUTH_HEADERS\r\nfrom config.api_helpers import ApiSession\r\nfrom locators.login_page import LoginPageLocators\r\nfrom pages.login_page import LoginPage\r\n\r\n\r\n@pytest.fixture\r\ndef driver():\r\n    driver = Chrome()\r\n    yield driver\r\n    driver.quit()\r\n\r\n@pytest.fixture(scope=\"session\", autouse=True)\r\ndef load_envs():\r\n    load_dotenv()\r\n\r\n@pytest.fixture\r\ndef authorized_user(driver):\r\n    login_page = LoginPage(driver)\r\n    login_page.open_page()\r\n    login_page.login()\r\n    yield driver\r\n\r\n\r\n# E2E-тест cценарий «Покупка Premium»\r\n\r\n@pytest.fixture(scope=\"session\")\r\ndef api_session():\r\n    with requests.Session() as pokemon_session:\r\n        pokemon_session.headers.update(AUTH_HEADERS)\r\n        yield ApiSession(pokemon_session)\r\n\r\n\r\n@pytest.fixture()\r\ndef checking_premium(api_session: ApiSession):\r\n        response = api_session.get(\r\n            BASE_URL_LAVKA + \"/payments\",\r\n            headers=AUTH_HEADERS\r\n        )\r\n        if response.status_code != HTTPStatus.OK:\r\n            pytest.fail(f\"Не удалось получить историю платежей: {response.status_code}\")\r\n        body = response.json()\r\n        has_premium = False\r\n        for item in body.get(\"data\", []):\r\n            if item.get(\"order_type\") == \"premium\" and item.get(\"status\") == 1:\r\n                has_premium = True\r\n                break\r\n        # Если есть - отменяем\r\n        if has_premium:\r\n            response = api_session.post(\r\n                BASE_URL_LAVKA + \"/cancel_premium\",\r\n                headers=AUTH_HEADERS\r\n            )\r\n            if response.status_code != HTTPStatus.OK:\r\n                pytest.fail(f\"Не удалось отменить премиум: {response.status_code}\")\r\n\r\n        yield\r\n        api_session.post(\r\n            BASE_URL_LAVKA + \"/cancel_premium\",\r\n            headers=AUTH_HEADERS\r\n        )\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/tests/conftest.py b/tests/conftest.py
+--- a/tests/conftest.py	(revision 5c92fc0a3dde0e05b196e15dbd4b3324cce70a23)
++++ b/tests/conftest.py	(date 1773248641287)
+@@ -1,14 +1,20 @@
++
++import io
+ import os
+-from http import HTTPStatus
+-
+ import pytest
++import sys
++from http import HTTPStatus
++from pathlib import Path
++from tkinter import Image
++
+ import requests
++from PIL import Image, ImageChops
+ from dotenv import load_dotenv
+ from selenium.webdriver import Chrome
++from selenium.webdriver import Chrome
+ 
+ from config.api_config import BASE_URL_LAVKA, AUTH_HEADERS
+ from config.api_helpers import ApiSession
+-from locators.login_page import LoginPageLocators
+ from pages.login_page import LoginPage
+ 
+ 
+@@ -68,3 +74,87 @@
+             headers=AUTH_HEADERS
+         )
+ 
++def hide_element(driver, locator):
++    if hasattr(locator, "get_attribute"):
++        elems = [locator]
++    elif isinstance(locator, tuple):
++        elems = driver.find_elements(*locator)
++    else:
++        raise Exception("Некорректный элемент/локатор!")
++    for el in elems:
++            driver.execute_script(
++                "arguments[0].style.transition='none';"
++                "arguments[0].style.opacity='0';", el
++            )
++
++@pytest.fixture
++def screenshot_test(snapshot, request, browser_name):
++    def run(
++        driver,
++        name: str,
++        element=None,
++        threshold: float = 0.05,
++        baseline_dir: str = Path(request.node.fspath).parent.resolve() / "__snapshots__" / browser_name / sys.platform,
++        diff_dir: str = "__screenshot_diffs__",
++        mask: list = None
++    ):
++        # Маскируем динамические элементы (опционально)
++        if mask:
++            for loc in mask:
++                try:
++                    hide_element(driver, loc)
++                except Exception:
++                    pass
++
++        # снимок страницы или узла
++        if element is None:  # снимок всей страницы, если элемент не указан
++            png = driver.get_screenshot_as_png()
++        else:
++            if isinstance(element, tuple):  # поиск элемента, если указан локатор для него
++                element = driver.find_element(*element)
++            png = element.screenshot_as_png  # работа с WebElement напрямую, если передаём уже найденный элемент
++
++        try:
++            snapshot(png, name=name, threshold=threshold)
++            return
++        except (AssertionError, ValueError):
++            # AssertionError для отличия скриншотов, ValueError для отличия размеров элементов
++            if not os.path.isdir(diff_dir):
++                os.mkdir(diff_dir)
++
++            baseline_path = os.path.join(baseline_dir, name)
++
++            if name.lower().endswith(".png"):
++                name = name[:-4]
++
++            actual_path   = os.path.join(diff_dir, f"{name}_actual.png")
++            base_copy     = os.path.join(diff_dir, f"{name}_baseline.png")
++            diff_path     = os.path.join(diff_dir, f"{name}_diff.png")
++
++            actual = Image.open(io.BytesIO(png)).convert("RGBA")
++            baseline = Image.open(baseline_path).convert("RGBA")
++
++            actual.save(actual_path)
++            baseline.save(base_copy)
++
++            if actual.size != baseline.size:
++                w = min(actual.width, baseline.width)
++                h = min(actual.height, baseline.height)
++                actual = actual.crop((0, 0, w, h))
++                baseline = baseline.crop((0, 0, w, h))
++
++            # подсветим различие красным цветом
++            diff = ImageChops.difference(baseline, actual)
++            mask_img = diff.convert("L").point(lambda v: 255 if v > 10 else 0, mode="1")
++            red = Image.new("RGB", actual.size, (255, 0, 0))
++            highlight = actual.convert("RGB").copy()
++            highlight.paste(red, mask=mask_img)
++
++            highlight.save(diff_path)
++            pytest.fail(
++                f"Snapshot mismatch for '{name}'. "
++                f"See {actual_path}, {base_copy}, {diff_path}"
++            )
++    return run
++
++
+Index: tests/screenshot/test_screenshot_trainer_card.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/tests/screenshot/test_screenshot_trainer_card.py b/tests/screenshot/test_screenshot_trainer_card.py
+new file mode 100644
+--- /dev/null	(date 1773248967695)
++++ b/tests/screenshot/test_screenshot_trainer_card.py	(date 1773248967695)
+@@ -0,0 +1,15 @@
++from selenium.webdriver.common.by import By
++from selenium.webdriver.support import expected_conditions as EC
++from selenium.webdriver.support.wait import WebDriverWait
++
++from pages.trainers_page import TrainersPage
++
++
++def test_screenshot_trainer_card(driver, authorized_user, screenshot_test):
++    trainers_page = TrainersPage(driver)
++    trainers_page.open_page()
++
++    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((By.XPATH, "//div[@class='single_page_body_content_inner']")))
++
++    screenshot = trainers_page.find(trainers_page.BODY_CONTENT).screenshot_as_png
++    screenshot_test(screenshot, "body_content.png", mask=[trainers_page.POKEBOL, trainers_page.TOP])
+Index: pages/trainers_page.py
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>from selenium.webdriver.common.by import By\r\n\r\nfrom data.test_trainer_data import TEST_TRAINER_ID\r\nfrom pages.base_page import BasePage\r\n\r\n\r\nclass TrainersPage(BasePage):\r\n    URL = f\"{BasePage.BASE_URL}/trainer/{TEST_TRAINER_ID}\"\r\n\r\n    TRAINER_CARD_HEADER = (By.XPATH, f\"//a[@class='header_card_trainer style_1_interactive_button_link']\")\r\n\r\n\r\n    def __init__(self, driver):\r\n        super().__init__(driver)\r\n\r\n    def open_page(self):\r\n        self.open(self.URL)\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/pages/trainers_page.py b/pages/trainers_page.py
+--- a/pages/trainers_page.py	(revision 5c92fc0a3dde0e05b196e15dbd4b3324cce70a23)
++++ b/pages/trainers_page.py	(date 1773248374041)
+@@ -5,10 +5,12 @@
+ 
+ 
+ class TrainersPage(BasePage):
+-    URL = f"{BasePage.BASE_URL}/trainer/{TEST_TRAINER_ID}"
++    URL = f"{BasePage.BASE_URL}trainer/{TEST_TRAINER_ID}"
+ 
+     TRAINER_CARD_HEADER = (By.XPATH, f"//a[@class='header_card_trainer style_1_interactive_button_link']")
+-
++    BODY_CONTENT = (By.CSS_SELECTOR, ".single_page_body_content_inner_top_list_attr.single_page_body_content_inner_box")
++    POKEBOL = (By.XPATH, f"//div[@class='single_page_body_content_inner_top_list_attr_one']")
++    TOP = (By.XPATH, f"//div[@class='single_page_body_content_inner_top_list_attr_one last_child']")
+ 
+     def __init__(self, driver):
+         super().__init__(driver)
+Index: .gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+--- /dev/null	(date 1773154998018)
++++ b/.gitignore	(date 1773154998018)
+@@ -0,0 +1,4 @@
++__pycache__/
++*.py[codz]
++*$py.class
++*.so
